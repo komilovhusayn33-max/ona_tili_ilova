@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="uz" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0A0E1A">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="Ona tili sertifikat imtihoniga tayyorgarlik — Jaloliddin Baxtiyarovich bilan o'rganing">
+  
+  <title>Ona Tili Academy — Sertifikatga Tayyor Bo'ling</title>
+  
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  
+  <div id="app">
+    <!-- ═══════════════════════════════════════ -->
+    <!-- SPLASH SCREEN -->
+    <!-- ═══════════════════════════════════════ -->
+    <div id="splash-screen" class="splash-screen">
+      <div class="splash-content">
+        <div class="splash-logo float">📚</div>
+        <h1 class="splash-title">Ona Tili<br><span class="text-gradient">Academy</span></h1>
+        <p class="splash-subtitle">Sertifikatga tayyor bo'ling</p>
+        <div class="spinner" style="margin-top: 32px;"></div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- AUTH: LOGIN PAGE -->
+    <!-- ═══════════════════════════════════════ -->
+    <div id="page-login" class="auth-page" style="display:none;">
+      <div class="auth-logo">
+        <div class="logo-icon">📚</div>
+        <h1>Ona Tili <span class="text-gradient">Academy</span></h1>
+        <p>Bilim — kelajak kaliti</p>
+      </div>
+      
+      <form class="auth-form" id="login-form" onsubmit="return false;">
+        <div class="input-group">
+          <label for="login-phone">Telefon raqam</label>
+          <input type="tel" id="login-phone" class="input-field" placeholder="+998 90 123 45 67" autocomplete="tel">
+        </div>
+        <div class="input-group">
+          <label for="login-password">Parol</label>
+          <input type="password" id="login-password" class="input-field" placeholder="Parolingizni kiriting" autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-primary btn-full btn-lg" id="login-btn" onclick="App.auth.login()">
+          Kirish
+        </button>
+      </form>
+      
+      <div class="auth-footer">
+        Akkauntingiz yo'qmi? <a href="#" onclick="App.navigate('register')">Ro'yxatdan o'tish</a>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- AUTH: REGISTER PAGE -->
+    <!-- ═══════════════════════════════════════ -->
+    <div id="page-register" class="auth-page" style="display:none;">
+      <div class="auth-logo">
+        <div class="logo-icon">📚</div>
+        <h1>Ro'yxatdan <span class="text-gradient">o'tish</span></h1>
+        <p>Bepul akkaunt yarating</p>
+      </div>
+      
+      <form class="auth-form" id="register-form" onsubmit="return false;">
+        <div class="input-group">
+          <label for="reg-name">Ism familiya</label>
+          <input type="text" id="reg-name" class="input-field" placeholder="Ismingizni kiriting" autocomplete="name">
+        </div>
+        <div class="input-group">
+          <label for="reg-phone">Telefon raqam</label>
+          <input type="tel" id="reg-phone" class="input-field" placeholder="+998 90 123 45 67" autocomplete="tel">
+        </div>
+        <div class="input-group">
+          <label for="reg-password">Parol</label>
+          <input type="password" id="reg-password" class="input-field" placeholder="Kamida 6 belgi" autocomplete="new-password">
+        </div>
+        <button type="submit" class="btn btn-primary btn-full btn-lg" id="register-btn" onclick="App.auth.register()">
+          Ro'yxatdan o'tish
+        </button>
+      </form>
+      
+      <div class="auth-footer">
+        Akkauntingiz bormi? <a href="#" onclick="App.navigate('login')">Kirish</a>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- HOME PAGE -->
+    <!-- ═══════════════════════════════════════ -->
+    <div id="page-home" class="page" style="display:none;">
+      <div class="status-bar-spacer"></div>
+      
+      <!-- Hero Banner -->
+      <div class="hero-banner">
+        <div class="hero-content">
+          <div class="flex items-center justify-between" style="margin-bottom: 16px;">
+            <div>
+              <p class="hero-greeting" id="greeting-text">Assalomu alaykum 👋</p>
+              <h1 class="hero-title">Ona Tili<br><span class="text-gradient">Academy</span></h1>
+            </div>
+            <div class="hero-avatar" id="user-avatar">👤</div>
+          </div>
+          <p class="hero-subtitle">Jaloliddin Baxtiyarovich bilan sertifikat imtihoniga tayyorlaning</p>
+          <div class="streak-badge fire-glow" id="streak-display">
+            🔥 <span id="streak-count">7</span> kunlik streak
+          </div>
+        </div>
+      </div>
+
+      <!-- Continue Learning -->
+      <div class="section-header">
+        <h2>📌 Davom ettirish</h2>
+      </div>
+      <div class="continue-card" id="continue-card" onclick="App.navigateToLesson('current')">
+        <div class="continue-thumb">📝</div>
+        <div class="continue-info">
+          <div class="continue-label">Davom ettirish</div>
+          <div class="continue-title" id="continue-title">Sifatdosh haqida to'liq ma'lumot</div>
+          <div class="progress-bar" style="margin-top: 8px;">
+            <div class="progress-fill" id="continue-progress" style="width: 65%;"></div>
+          </div>
+        </div>
+        <div class="continue-play">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="white">
+            <polygon points="5,3 19,12 5,21"></polygon>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Daily Challenge -->
+      <div class="section-header">
+        <h2>⚡ Kundalik mashq</h2>
+      </div>
+      <div class="daily-challenge" onclick="App.navigate('quiz')" style="margin-bottom: 24px;">
+        <div class="daily-icon">🧠</div>
+        <div class="daily-info">
+          <h3>Bugungi test</h3>
+          <p>10 ta savol · Fe'l va sifatdosh mavzusida</p>
+        </div>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--color-secondary);">
+          <polyline points="9,18 15,12 9,6"></polyline>
+        </svg>
+      </div>
+
+      <!-- Popular Courses -->
+      <div class="section-header">
+        <h2>🔥 Mashhur kurslar</h2>
+        <span class="see-all" onclick="App.navigate('courses')">Hammasi →</span>
+      </div>
+      <div class="scroll-horizontal" id="popular-courses">
+        <!-- Dynamically populated -->
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- COURSES PAGE -->
+    <!-- ═══════════════════════════════════════ -->
+    <div id="page-courses" class="page" style="display:none;">
+      <div class="status-bar-spacer"></div>
+      
+      <div class="app-header">
+        <h1>📚 Kurslar</h1>
+      </div>
+
+      <!-- Search -->
+      <div class="search-bar">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="search-courses" placeholder="Kurs yoki mavzuni qidiring..." oninput="App.courses.search(this.value)">
+      </div>
+
+      <!-- Filter Chips -->
+      <div class="filter-chips" style="margin-bottom: 20px;">
+        <div class="chip active" data-filter="all" onclick="App.courses.filter('all', this)">📋 Hammasi</div>
+        <div class="chip" data-filter="free" onclick="App.courses.filter('free', this)">🆓 Bepul</div>
+        <div class="chip" data-filter="premium" onclick="App.courses.filter('premium', this)">💎 Premium</div>
+        <div class="chip" data-filter="grammar" onclick="App.courses.filter('grammar', this)">📖 Grammatika</div>
+        <div class="chip" data-filter="literature" onclick="App.courses.filter('literature', this)">📕 Adabiyot</div>
+        <div class="chip" data-filter="essay" onclick="App.courses.filter('essay', this)">✍️ Ese</div>
+        <div class="chip" data-filter="test" onclick="App.courses.filter('test', this)">📝 Test mashq</div>
+      </div>
+
+      <!-- Courses Grid -->
+      <div class="courses-grid stagger-children" id="courses-grid">
+        <!-- Dynamically populated -->
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- COURSE DETAIL PAGE -->
+    <!-- ═══════════════════════════════════════ -->
+    <div id="page-course-detail" class="page" style="display:none;">
+      <div class="status-bar-spacer"></div>
+      
+      <div class="app-header">
+        <button class="header-back" onclick="App.goBack()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15,18 9,12 15,6"></polyline>
+          </svg>
+        </button>
+        <h1 id="course-detail-title">Kurs nomi</h1>
+        <div style="width:40px;"></div>
+      </div>
+
+      <!-- Course Banner -->
+      <div id="course-detail-banner" class="video-player" style="aspect-ratio: 16/9; display:flex; align-items:center; justify-content:center; font-size:64px; margin-bottom: 20px;">
+        📖
+      </div>
+
+      <!-- Course Info -->
+      <div style="margin-bottom: 20px;">
+        <h2 id="course-detail-name" style="font-size: var(--font-xl); font-weight: 800; margin-bottom: 8px;">Grammatika asoslari</h2>
+        <p id="course-detail-desc" style="font-size: var(--font-sm); color: var(--text-secondary); line-height: 1.6; margin-bottom: 12px;">
+          Bu kursda o'zbek tili grammatikasining barcha asosiy qoidalarini o'rganasiz.
+        </p>
+        <div class="flex items-center gap-md">
+          <span class="course-badge badge-free" id="course-detail-badge">🆓 Bepul</span>
+          <span style="font-size: var(--font-sm); color: var(--text-secondary);" id="course-detail-lesson-count">12 ta dars</span>
+        </div>
+        <div class="progress-bar animate-progress" style="margin-top: 12px;">
+          <div class="progress-fill" id="course-detail-progress" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Lessons List -->
+      <div class="section-header">
+        <h2>📋 Darslar ro'yxati</h2>
+      </div>
+      <div class="lesson-list stagger-children" id="lesson-list">
+        <!-- Dynamically populated -->
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- LESSON PAGE -->
+    <!-- ═══════════════════════════════════════ -->
+    <div id="page-lesson" class="page" style="display:none;">
+      <div class="status-bar-spacer"></div>
+      
+      <div class="app-header">
+        <button class="header-back" onclick="App.goBack()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15,18 9,12 15,6"></polyline>
+          </svg>
+        </button>
+        <h1 id="lesson-page-title" style="font-size: var(--font-base); flex:1; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Dars nomi</h1>
+        <div style="width:40px;"></div>
+      </div>
+
+      <!-- Video Player -->
+      <div class="video-player" id="lesson-video-container">
+        <div class="play-overlay" id="lesson-play-overlay" onclick="App.lesson.togglePlay()">
+          <div class="play-btn-circle">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+              <polygon points="5,3 19,12 5,21"></polygon>
+            </svg>
+          </div>
+        </div>
+        <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:64px;background:linear-gradient(145deg, rgba(108,99,255,0.15), rgba(0,217,255,0.08));" id="lesson-video-placeholder">
+          🎬
+        </div>
+      </div>
+
+      <!-- Lesson Content -->
+      <div id="lesson-content" style="margin-top: 16px;">
+        <h2 id="lesson-title" style="font-size: var(--font-xl); font-weight: 800; margin-bottom: 12px;">Dars nomi</h2>
+        
+        <div id="lesson-text" class="card" style="line-height: 1.8; font-size: var(--font-base); color: var(--text-secondary);">
+          <!-- Lesson text content -->
+        </div>
+
+        <!-- Lesson Examples -->
+        <div id="lesson-examples" style="margin-top: 16px;">
+          <!-- Examples will be inserted here -->
+        </div>
+      </div>
+
+      <!-- Lesson Navigation -->
+      <div class="flex gap-md" style="margin-top: 24px;">
+        <button class="btn btn-secondary" style="flex:1;" id="lesson-prev-btn" onclick="App.lesson.prev()">
+          ← Oldingi
+        </button>
+        <button class="btn btn-primary" style="flex:1;" id="lesson-next-btn" onclick="App.lesson.next()">
+          Keyingi →
+        </button>
+      </div>
+
+      <!-- Mark Complete -->
+      <button class="btn btn-success btn-full" style="margin-top: 12px;" id="lesson-complete-btn" onclick="App.lesson.complete()">
+        ✅ Darsni tugatdim
+      </button>
+    </div>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- QUIZ / TEST PAGE -->
+    <!-- ═══════════════════════════════════════ -->
+    <div id="page-quiz" class="page" style="display:none;">
+      <div class="status-bar-spacer"></div>
+
+      <!-- Quiz List (before starting) -->
+      <div id="quiz-list-view">
+        <div class="app-header">
+          <h1>📝 Testlar</h1>
+        </div>
+
+        <div class="daily-challenge" onclick="App.quiz.startDaily()" style="margin-bottom: 24px;">
+          <div class="daily-icon">🧠</div>
+          <div class="daily-info">
+            <h3>Kundalik test</h3>
+            <p>10 ta savol · Aralash mavzular</p>
+          </div>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-secondary)" stroke-width="2">
+            <polyline points="9,18 15,12 9,6"></polyline>
+          </svg>
+        </div>
+
+        <div class="section-header">
+          <h2>Mavzu bo'yicha testlar</h2>
+        </div>
+        <div class="lesson-list stagger-children" id="quiz-topics-list">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
+      <!-- Quiz Active (during quiz) -->
+      <div id="quiz-active-view" style="display:none;">
+        <div class="quiz-header">
+          <button class="header-back" onclick="App.quiz.exit()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+          <div class="quiz-progress" id="quiz-progress-bar">
+            <!-- dots generated dynamically -->
+          </div>
+          <div class="quiz-timer" id="quiz-timer">
+            ⏱️ <span id="quiz-time">10:00</span>
+          </div>
+        </div>
+
+        <div class="quiz-container">
+          <div class="quiz-question-number" id="quiz-q-number">Savol 1 / 10</div>
+          <div class="quiz-question" id="quiz-q-text">
+            Savol matni bu yerda ko'rinadi
+          </div>
+          <div class="quiz-options" id="quiz-options">
+            <!-- Options generated dynamically -->
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-full" style="margin-top: 24px;" id="quiz-next-btn" onclick="App.quiz.nextQuestion()" disabled>
+          Keyingi savol →
+        </button>
+      </div>
+
+      <!-- Quiz Result -->
+      <div id="quiz-result-view" style="display:none;">
+        <div class="result-card">
+          <div class="result-emoji" style="font-size: 80px; margin-bottom: 16px;" id="result-emoji">🎉</div>
+          <div class="result-score number-pop" id="result-score">85%</div>
+          <div class="result-label" id="result-label">Ajoyib natija!</div>
+          <div class="result-message" id="result-message">
+            Siz 10 ta savoldan 8 tasiga to'g'ri javob berdingiz. Davom eting!
+          </div>
+          
+          <div class="stats-grid" style="margin-bottom: 24px;">
+            <div class="stat-card green">
+              <div class="stat-icon">✅</div>
+              <div class="stat-value" id="result-correct">8</div>
+              <div class="stat-label">To'g'ri</div>
+            </div>
+            <div class="stat-card" style="border-top: 3px solid var(--color-error);">
+              <div class="stat-icon" style="background: rgba(255,82,82,0.15);">❌</div>
+              <div class="stat-value" id="result-wrong">2</div>
+              <div class="stat-label">Noto'g'ri</div>
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-full" onclick="App.quiz.restart()" style="margin-bottom: 12px;">
+            🔄 Qayta topshirish
+          </button>
+          <button class="btn btn-secondary btn-full" onclick="App.quiz.showList()">
+            📋 Testlar ro'yxati
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- PREMIUM PAGE -->
+    <!-- ═══════════════════════════════════════ -->
+    <div id="page-premium" class="page" style="display:none;">
+      <div class="status-bar-spacer"></div>
+      
+      <div class="app-header">
+        <h1>💎 Premium</h1>
+      </div>
+
+      <!-- Premium Hero -->
+      <div class="premium-hero">
+        <div class="premium-crown float">👑</div>
+        <h2 class="premium-title">Premium <span class="text-premium">obuna</span></h2>
+        <p class="premium-desc">Barcha darslarga cheksiz kirish, maxsus test to'plamlari va ustoz bilan bevosita aloqa</p>
+      </div>
+
+      <!-- Features -->
+      <div class="section-header">
+        <h2>Nimalar kiradi?</h2>
+      </div>
+      <div class="lesson-list" style="margin-bottom: 24px;">
+        <div class="lesson-item" style="cursor: default;">
+          <div class="lesson-number" style="background: rgba(0,230,118,0.15); color: var(--color-success);">✓</div>
+          <div class="lesson-content">
+            <div class="lesson-title">Barcha video darslar</div>
+            <div class="lesson-duration">50+ soatlik video kontent</div>
+          </div>
+        </div>
+        <div class="lesson-item" style="cursor: default;">
+          <div class="lesson-number" style="background: rgba(0,230,118,0.15); color: var(--color-success);">✓</div>
+          <div class="lesson-content">
+            <div class="lesson-title">Maxsus test to'plamlari</div>
+            <div class="lesson-duration">500+ test savollari</div>
+          </div>
+        </div>
+        <div class="lesson-item" style="cursor: default;">
+          <div class="lesson-number" style="background: rgba(0,230,118,0.15); color: var(--color-success);">✓</div>
+          <div class="lesson-content">
+            <div class="lesson-title">Ese tekshirish xizmati</div>
+            <div class="lesson-duration">Ustoz shaxsan tekshiradi</div>
+          </div>
+        </div>
+        <div class="lesson-item" style="cursor: default;">
+          <div class="lesson-number" style="background: rgba(0,230,118,0.15); color: var(--color-success);">✓</div>
+          <div class="lesson-content">
+            <div class="lesson-title">Sertifikat olish</div>
+            <div class="lesson-duration">Kursni tugatgach raqamli sertifikat</div>
+          </div>
+        </div>
+        <div class="lesson-item" style="cursor: default;">
+          <div class="lesson-number" style="background: rgba(0,230,118,0.15); color: var(--color-success);">✓</div>
+          <div class="lesson-content">
+            <div class="lesson-title">Reklama yo'q</div>
+            <div class="lesson-duration">Toza, reklamasiz muhit</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Plans -->
+      <div class="section-header">
+        <h2>Obuna rejasi tanlang</h2>
+      </div>
+      <div class="flex flex-col gap-md" id="premium-plans">
+        <div class="plan-card" onclick="App.premium.select(1)">
+          <div class="plan-name">1 oylik</div>
+          <div class="plan-price">49,000 <span>so'm/oy</span></div>
+          <ul class="plan-features">
+            <li>Barcha premium darslar</li>
+            <li>Test to'plamlari</li>
+            <li>Istagan vaqtda bekor qilish</li>
+          </ul>
+        </div>
+
+        <div class="plan-card popular" onclick="App.premium.select(3)">
+          <div class="plan-name">3 oylik <span style="color: var(--color-success); font-size: var(--font-xs);">-20% chegirma</span></div>
+          <div class="plan-price">39,000 <span>so'm/oy</span></div>
+          <div class="plan-period">Jami: 117,000 so'm</div>
+          <ul class="plan-features">
+            <li>Barcha premium darslar</li>
+            <li>Test to'plamlari</li>
+            <li>Ese tekshirish</li>
+            <li>Ustoz bilan aloqa</li>
+          </ul>
+        </div>
+
+        <div class="plan-card" onclick="App.premium.select(6)">
+          <div class="plan-name">6 oylik <span style="color: var(--color-success); font-size: var(--font-xs);">-40% chegirma</span></div>
+          <div class="plan-price">29,000 <span>so'm/oy</span></div>
+          <div class="plan-period">Jami: 174,000 so'm</div>
+          <ul class="plan-features">
+            <li>Barcha premium darslar</li>
+            <li>Test to'plamlari</li>
+            <li>Ese tekshirish</li>
+            <li>Ustoz bilan aloqa</li>
+            <li>Sertifikat</li>
+            <li>Ustuvor yordam</li>
+          </ul>
+        </div>
+      </div>
+
+      <button class="btn btn-premium btn-full btn-lg" style="margin-top: 24px;" onclick="App.premium.subscribe()">
+        👑 Premium olish
+      </button>
+    </div>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- PROFILE PAGE -->
+    <!-- ═══════════════════════════════════════ -->
+    <div id="page-profile" class="page" style="display:none;">
+      <div class="status-bar-spacer"></div>
+
+      <!-- Profile Header -->
+      <div class="profile-header">
+        <div class="profile-avatar" id="profile-avatar-display">👤</div>
+        <h2 class="profile-name" id="profile-name">O'quvchi</h2>
+        <p class="profile-role" id="profile-role">Bepul obuna</p>
+        <div class="streak-badge" style="margin-top: 12px;">
+          🔥 <span id="profile-streak">7</span> kunlik streak
+        </div>
+      </div>
+
+      <!-- Profile Stats -->
+      <div class="stats-grid" style="margin-bottom: 24px;">
+        <div class="stat-card purple">
+          <div class="stat-icon">📖</div>
+          <div class="stat-value" id="profile-stat-lessons">12</div>
+          <div class="stat-label">Darslar</div>
+        </div>
+        <div class="stat-card cyan">
+          <div class="stat-icon">📝</div>
+          <div class="stat-value" id="profile-stat-tests">8</div>
+          <div class="stat-label">Testlar</div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-icon">🎯</div>
+          <div class="stat-value" id="profile-stat-avg">85%</div>
+          <div class="stat-label">O'rtacha ball</div>
+        </div>
+        <div class="stat-card gold">
+          <div class="stat-icon">⏱️</div>
+          <div class="stat-value" id="profile-stat-time">24s</div>
+          <div class="stat-label">Vaqt</div>
+        </div>
+      </div>
+
+      <!-- Menu -->
+      <div class="profile-menu">
+        <div class="profile-menu-item" onclick="App.profile.editProfile()">
+          <div class="profile-menu-icon">✏️</div>
+          <div class="profile-menu-text">
+            <div class="profile-menu-title">Profilni tahrirlash</div>
+            <div class="profile-menu-desc">Ism, rasm, telefon raqam</div>
+          </div>
+          <span class="profile-menu-arrow">›</span>
+        </div>
+
+        <div class="profile-menu-item" onclick="App.navigate('premium')">
+          <div class="profile-menu-icon" style="background: rgba(255,215,0,0.1);">👑</div>
+          <div class="profile-menu-text">
+            <div class="profile-menu-title">Premium obuna</div>
+            <div class="profile-menu-desc">Barcha darslarga kirish</div>
+          </div>
+          <span class="profile-menu-arrow">›</span>
+        </div>
+
+        <div class="profile-menu-item">
+          <div class="profile-menu-icon" style="background:rgba(0,217,255,0.1);">🏆</div>
+          <div class="profile-menu-text">
+            <div class="profile-menu-title">Yutuqlarim</div>
+            <div class="profile-menu-desc">Sertifikatlar va medal'lar</div>
+          </div>
+          <span class="profile-menu-arrow">›</span>
+        </div>
+
+        <div class="profile-menu-item">
+          <div class="profile-menu-icon" style="background:rgba(0,230,118,0.1);">📊</div>
+          <div class="profile-menu-text">
+            <div class="profile-menu-title">Statistika</div>
+            <div class="profile-menu-desc">Batafsil o'quv tahlili</div>
+          </div>
+          <span class="profile-menu-arrow">›</span>
+        </div>
+
+        <div class="profile-menu-item">
+          <div class="profile-menu-icon" style="background:rgba(255,107,157,0.1);">⚙️</div>
+          <div class="profile-menu-text">
+            <div class="profile-menu-title">Sozlamalar</div>
+            <div class="profile-menu-desc">Bildirishnomalar, til, mavzu</div>
+          </div>
+          <span class="profile-menu-arrow">›</span>
+        </div>
+
+        <div class="profile-menu-item" onclick="App.auth.logout()">
+          <div class="profile-menu-icon" style="background:rgba(255,82,82,0.1);">🚪</div>
+          <div class="profile-menu-text">
+            <div class="profile-menu-title" style="color: var(--color-error);">Chiqish</div>
+            <div class="profile-menu-desc">Akkauntdan chiqish</div>
+          </div>
+          <span class="profile-menu-arrow">›</span>
+        </div>
+      </div>
+
+      <!-- App Info -->
+      <div class="text-center" style="margin-top: 32px; padding-bottom: 20px;">
+        <p style="font-size: var(--font-xs); color: var(--text-muted);">Ona Tili Academy v1.0</p>
+        <p style="font-size: var(--font-xs); color: var(--text-muted);">© 2026 Jaloliddin Baxtiyarovich</p>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- BOTTOM NAVIGATION -->
+    <!-- ═══════════════════════════════════════ -->
+    <nav class="bottom-nav" id="bottom-nav" style="display:none;">
+      <div class="nav-item active" data-page="home" onclick="App.navigate('home')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>Bosh sahifa</span>
+      </div>
+      <div class="nav-item" data-page="courses" onclick="App.navigate('courses')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+        </svg>
+        <span>Kurslar</span>
+      </div>
+      <div class="nav-item" data-page="quiz" onclick="App.navigate('quiz')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="16" y1="13" x2="8" y2="13"></line>
+          <line x1="16" y1="17" x2="8" y2="17"></line>
+          <polyline points="10 9 9 9 8 9"></polyline>
+        </svg>
+        <span>Testlar</span>
+      </div>
+      <div class="nav-item premium-nav" data-page="premium" onclick="App.navigate('premium')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+        </svg>
+        <span>Premium</span>
+      </div>
+      <div class="nav-item" data-page="profile" onclick="App.navigate('profile')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+        <span>Profil</span>
+      </div>
+    </nav>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- TOAST NOTIFICATION -->
+    <!-- ═══════════════════════════════════════ -->
+    <div class="toast" id="toast"></div>
+
+  </div>
+
+  <!-- Splash Screen Styles -->
+  <style>
+    .splash-screen {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+    .splash-screen.hide {
+      opacity: 0;
+      visibility: hidden;
+    }
+    .splash-content {
+      text-align: center;
+    }
+    .splash-logo {
+      font-size: 80px;
+      margin-bottom: 16px;
+    }
+    .splash-title {
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+    .splash-subtitle {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+  </style>
+
+  <!-- Scripts -->
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/courses.js"></script>
+  <script src="js/lesson.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/profile.js"></script>
+  <script src="js/premium.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
