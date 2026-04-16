@@ -10,7 +10,7 @@ const Courses = {
       title: 'Grammatika asoslari',
       description: "O'zbek tili grammatikasining barcha asosiy qoidalarini o'rganasiz. Fe'l, sifat, ravish, ot, olmosh va boshqa so'z turkumlari haqida batafsil.",
       category: 'grammar',
-      emoji: '📖',
+      emoji: '',
       isPremium: false,
       lessonsCount: 15,
       progress: 65,
@@ -50,7 +50,7 @@ const Courses = {
 </ul>
 
 <div style="background: rgba(108,99,255,0.1); padding: 16px; border-radius: 12px; margin-top: 16px; border-left: 3px solid var(--color-primary);">
-  <strong>📌 Eslatma:</strong> Atoqli otlar katta harf bilan yoziladi!
+  <strong>Eslatma:</strong> Atoqli otlar katta harf bilan yoziladi!
 </div>`,
           examples: [
             { sentence: "Kitob — bilim manbai.", highlight: "Kitob", type: "Turdosh ot" },
@@ -112,10 +112,10 @@ const Courses = {
     },
     {
       id: 2,
-      title: "O'zbek adabiyoti",
+      title: "O'zbek adabiyoti durdonalari",
       description: "Mumtoz va zamonaviy adabiyot, buyuk shoirlar va yozuvchilar asarlari tahlili. Sertifikat imtihonidagi adabiyot bo'limi uchun.",
       category: 'literature',
-      emoji: '📕',
+      emoji: '',
       isPremium: false,
       lessonsCount: 12,
       progress: 30,
@@ -147,7 +147,7 @@ const Courses = {
 </ul>
 
 <div style="background: rgba(255,215,0,0.1); padding: 16px; border-radius: 12px; margin-top: 16px; border-left: 3px solid var(--color-premium);">
-  <strong>⭐ Sertifikat uchun:</strong> Navoiy asarlari nomi, janri va qisqacha mazmunini yod oling!
+  <strong>Sertifikat uchun:</strong> Navoiy asarlari nomi, janri va qisqacha mazmunini yod oling!
 </div>`,
           examples: [
             { sentence: '"Xamsa" — Navoiyning eng mashhur asari', highlight: "Xamsa", type: "Besh doston" },
@@ -161,7 +161,7 @@ const Courses = {
       title: "Sifatdosh va Ravishdosh",
       description: "Fe'lning sifatdosh va ravishdosh shakllarini to'liq o'rganamiz. Bu mavzu sertifikat imtihonida doimo uchraydi!",
       category: 'grammar',
-      emoji: '📝',
+      emoji: '',
       isPremium: false,
       lessonsCount: 8,
       progress: 0,
@@ -179,10 +179,10 @@ const Courses = {
     },
     {
       id: 4,
-      title: "Imlo qoidalari",
+      title: "Bo'lishsiz fe'llar",
       description: "O'zbek tilida to'g'ri yozish qoidalari. Bosh harf, qo'shib va ajratib yozish, tinish belgilari.",
       category: 'grammar',
-      emoji: '✏️',
+      emoji: '',
       isPremium: true,
       lessonsCount: 10,
       progress: 0,
@@ -202,10 +202,10 @@ const Courses = {
     },
     {
       id: 5,
-      title: "Esse yozish san'ati",
+      title: "Esse yozish texnikasi",
       description: "Sertifikat imtihonida esse yozish bo'yicha to'liq tayyorgarlik. Esse tuzilishi, dalillar keltirish, xulosa chiqarish.",
       category: 'essay',
-      emoji: '✍️',
+      emoji: '',
       isPremium: true,
       lessonsCount: 8,
       progress: 0,
@@ -242,8 +242,19 @@ const Courses = {
     }
   ],
 
+  // Useful Resources (PDF files)
+  resources: [
+    { id: 1, title: 'Grammatika asoslari (PDF)', type: 'PDF', size: '2.4 MB', emoji: '📕', url: '#' },
+    { id: 2, title: "O'zbek tili lug'ati", type: 'PDF', size: '5.1 MB', emoji: '📙', url: '#' },
+    { id: 3, title: 'Esse yozish qoidalari', type: 'PDF', size: '1.8 MB', emoji: '✍️', url: '#' },
+    { id: 4, title: 'Adabiyot testlar toplami', type: 'PDF', size: '3.2 MB', emoji: '📝', url: '#' },
+    { id: 5, title: 'Morfologiya qo\'llanma', type: 'PDF', size: '2.1 MB', emoji: '📗', url: '#' },
+    { id: 6, title: 'Sintaksis darslik', type: 'PDF', size: '4.5 MB', emoji: '📘', url: '#' }
+  ],
+
   currentFilter: 'all',
   searchQuery: '',
+  resourceSearchQuery: '',
 
   init() {
     this.fetchCourses();
@@ -262,7 +273,7 @@ const Courses = {
           completed: false
         }))
       }));
-      this.renderPopularCourses();
+      this.renderFeaturedResources();
       this.renderCoursesGrid();
     } catch (error) {
       console.error('Failed to fetch courses:', error);
@@ -270,32 +281,82 @@ const Courses = {
     }
   },
 
-  // Render popular courses carousel on home page
-  renderPopularCourses() {
-    const container = document.getElementById('popular-courses');
+  // Render featured resources on home page
+  async renderFeaturedResources() {
+    const container = document.getElementById('featured-resources');
     if (!container) return;
 
-    container.innerHTML = this.data.slice(0, 4).map(course => `
-      <div class="course-card scroll-card" onclick="App.openCourse(${course.id})">
-        <div class="course-thumb" style="background: ${this.getCourseGradient(course.category)};">
-          ${course.emoji}
-        </div>
-        <div class="course-info">
-          <div class="course-title">${course.title}</div>
-          <div class="course-meta">
-            <span class="course-lessons-count">📚 ${course.lessonsCount} dars</span>
-            <span class="course-badge ${course.isPremium ? 'badge-premium' : 'badge-free'}">
-              ${course.isPremium ? '💎 Premium' : '🆓 Bepul'}
-            </span>
+    try {
+      const resources = await API.request('/resources');
+      container.innerHTML = resources.slice(0, 4).map(res => `
+        <div class="resource-card scroll-card" onclick="Utils.toast('PDF yuklanmoqda...', 'info')">
+          <div class="resource-thumb">
+            ${res.emoji}
           </div>
-          ${course.progress > 0 ? `
-            <div class="progress-bar">
-              <div class="progress-fill" style="width: ${course.progress}%;"></div>
+          <div class="resource-info">
+            <div class="resource-title">${res.title}</div>
+            <div class="resource-meta">
+              <span class="res-type">${res.type}</span>
+              <span class="res-size">${res.size}</span>
             </div>
-          ` : ''}
+          </div>
         </div>
-      </div>
-    `).join('');
+      `).join('');
+    } catch (e) {
+      console.error('Featured resources load error', e);
+    }
+  },
+
+  // Render all resources in the library
+  async renderResourcesGrid() {
+    const container = document.getElementById('resources-grid');
+    if (!container) return;
+
+    container.innerHTML = '<div class="text-center">Yuklanmoqda...</div>';
+
+    try {
+      const resources = await API.request('/resources');
+      let filtered = resources;
+      if (this.resourceSearchQuery) {
+        const q = this.resourceSearchQuery.toLowerCase();
+        filtered = filtered.filter(r => r.title.toLowerCase().includes(q));
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state" style="grid-column: 1/-1;">
+            <div class="empty-icon">📂</div>
+            <h3>Manbalar topilmadi</h3>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(res => `
+        <div class="pdf-item animate-in" onclick="Utils.toast('Yuklanmoqda...', 'success')">
+          <div class="pdf-icon">📄</div>
+          <div class="pdf-info">
+            <div class="pdf-title">${res.title}</div>
+            <div class="pdf-meta">${res.type} • ${res.size}</div>
+          </div>
+          <div class="pdf-download">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+          </div>
+        </div>
+      `).join('');
+    } catch (e) {
+      container.innerHTML = '<div class="text-error">Xatolik yuz berdi</div>';
+    }
+  },
+
+  // Search in resources
+  searchResources(query) {
+    this.resourceSearchQuery = query;
+    this.renderResourcesGrid();
   },
 
   // Render courses grid on courses page
@@ -339,14 +400,14 @@ const Courses = {
     container.innerHTML = filtered.map(course => `
       <div class="course-card animate-in" onclick="App.openCourse(${course.id})">
         <div class="course-thumb" style="background: ${this.getCourseGradient(course.category)};">
-          ${course.emoji}
+          ${course.emoji || `<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="opacity: 0.5;"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`}
         </div>
         <div class="course-info">
           <div class="course-title">${course.title}</div>
           <div class="course-meta">
             <span class="course-lessons-count">${course.lessonsCount} dars</span>
             <span class="course-badge ${course.isPremium ? 'badge-premium' : 'badge-free'}">
-              ${course.isPremium ? '💎' : '🆓'}
+              ${course.isPremium ? 'Premium' : 'Bepul'}
             </span>
           </div>
           ${course.progress > 0 ? `

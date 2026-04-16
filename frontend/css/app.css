@@ -7,30 +7,31 @@
 
 /* ── CSS Variables ── */
 :root {
-  /* Colors */
-  --bg-primary: #0A0E1A;
-  --bg-secondary: #111827;
-  --bg-card: #141B2D;
-  --bg-card-hover: #1A2340;
-  --bg-input: #1E2A45;
-  --bg-nav: rgba(14, 18, 36, 0.95);
-  --bg-modal: rgba(10, 14, 26, 0.9);
+  /* Colors - Default Dark Mode */
+  --bg-primary: #0a0e1a;
+  --bg-secondary: #0d121f;
+  --bg-card: #141b2d;
+  --bg-card-hover: #1e293b55;
+  --bg-input: #141b2d;
+  --bg-nav: #0a0e1a;
+  --bg-modal: #0a0e1a;
+  
+  --color-primary: #6366f1;
+  --color-secondary: #22d3ee;
+  --color-accent: #f43f5e;
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-premium: #f59e0b;
 
-  --color-primary: #6C63FF;
-  --color-primary-light: #8B83FF;
-  --color-primary-dark: #5046E5;
-  --color-secondary: #00D9FF;
-  --color-accent: #FF6B9D;
-  --color-success: #00E676;
-  --color-warning: #FFB74D;
-  --color-error: #FF5252;
-  --color-premium: #FFD700;
-
-  --text-primary: #FFFFFF;
-  --text-secondary: #8892B0;
-  --text-muted: #5A6480;
+  --text-primary: #ffffff;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
   --text-inverse: #0A0E1A;
 
+  --border-color: rgba(108, 99, 255, 0.15);
+  --border-light: rgba(255, 255, 255, 0.06);
+
+  /* Gradients */
   --gradient-primary: linear-gradient(135deg, #6C63FF 0%, #00D9FF 100%);
   --gradient-premium: linear-gradient(135deg, #FFD700 0%, #FF8C00 100%);
   --gradient-accent: linear-gradient(135deg, #FF6B9D 0%, #FF8E53 100%);
@@ -38,31 +39,31 @@
   --gradient-dark: linear-gradient(180deg, #0A0E1A 0%, #111827 100%);
   --gradient-card: linear-gradient(145deg, rgba(108,99,255,0.08) 0%, rgba(0,217,255,0.04) 100%);
 
-  /* Shadows */
+  /* UI Icon Backgrounds (from screenshot) */
+  --icon-bg-blue: rgba(37, 99, 235, 0.15);
+  --icon-bg-gold: rgba(245, 158, 11, 0.15);
+  --icon-bg-orange: rgba(249, 115, 22, 0.15);
+  --icon-bg-green: rgba(16, 185, 129, 0.15);
+  --icon-bg-gray: rgba(107, 114, 128, 0.15);
+  --icon-bg-red: rgba(239, 68, 68, 0.15);
+
+  --icon-color-blue: #3b82f6;
+  --icon-color-gold: #f59e0b;
+  --icon-color-orange: #f97316;
+  --icon-color-green: #10b981;
+  --icon-color-gray: #9ca3af;
+  --icon-color-red: #ef4444;
+
+  /* Other constants */
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
   --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.4);
   --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.5);
   --shadow-glow: 0 0 30px rgba(108, 99, 255, 0.3);
-  --shadow-glow-cyan: 0 0 30px rgba(0, 217, 255, 0.2);
-
-  /* Borders */
-  --border-color: rgba(108, 99, 255, 0.15);
-  --border-light: rgba(255, 255, 255, 0.06);
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
   --radius-xl: 24px;
   --radius-full: 50%;
-
-  /* Spacing */
-  --space-xs: 4px;
-  --space-sm: 8px;
-  --space-md: 16px;
-  --space-lg: 24px;
-  --space-xl: 32px;
-  --space-2xl: 48px;
-
-  /* Typography */
   --font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-xs: 11px;
   --font-sm: 13px;
@@ -72,12 +73,35 @@
   --font-xl: 24px;
   --font-2xl: 28px;
   --font-3xl: 36px;
-
-  /* Layout */
   --nav-height: 64px;
   --header-height: 56px;
   --max-width: 480px;
   --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ── Light Mode Overrides ── */
+body.light-mode {
+  --bg-primary: #F8FAFC;
+  --bg-secondary: #F1F5F9;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #F8FAFC;
+  --bg-input: #FFFFFF;
+  --bg-nav: rgba(255, 255, 255, 0.95);
+  --bg-modal: rgba(255, 255, 255, 0.9);
+  --bg-toast: #FFFFFF;
+
+  --text-primary: #1E293B;
+  --text-secondary: #64748B;
+  --text-muted: #94A3B8;
+  --text-inverse: #FFFFFF;
+
+  --border-color: rgba(108, 99, 255, 0.1);
+  --border-light: rgba(0, 0, 0, 0.05);
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.1);
+  --shadow-glow: 0 0 30px rgba(108, 99, 255, 0.15);
 }
 
 /* ── Reset & Base ── */
@@ -193,6 +217,120 @@ img {
 .status-bar-spacer {
   height: env(safe-area-inset-top, 0px);
   min-height: 8px;
+}
+
+/* ── Stats Grid (Screenshot 2) ── */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.stat-card {
+  background: var(--bg-card);
+  padding: 20px 16px;
+  border-radius: 12px;
+  border-top: 3px solid transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stat-card.blue { border-top-color: var(--color-primary); }
+.stat-card.cyan { border-top-color: var(--color-secondary); }
+.stat-card.green { border-top-color: var(--color-success); }
+.stat-card.gold { border-top-color: var(--color-warning); }
+
+.stat-icon {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+}
+
+.stat-value {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.stat-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ── Profile Menu (Screenshot 2) ── */
+.profile-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.profile-menu-item {
+  background: var(--bg-card);
+  padding: 16px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.profile-menu-item:active {
+  transform: scale(0.98);
+  background: var(--bg-card-hover);
+}
+
+.profile-menu-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-menu-text {
+  flex: 1;
+}
+
+.profile-menu-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.profile-menu-desc {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.profile-menu-arrow {
+  color: var(--text-muted);
+  opacity: 0.5;
+}
+
+/* ── Full Screen Modal ── */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--bg-modal);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  animation: fadeIn 0.3s ease;
 }
 
 /* ── Header ── */

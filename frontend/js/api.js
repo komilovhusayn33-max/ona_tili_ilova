@@ -3,7 +3,7 @@
    ============================================ */
 
 const API = {
-  BASE_URL: null, // Set to null to use Demo Mode mock responses
+  BASE_URL: 'http://localhost:8000', 
 
   
   // For now, we use local demo data
@@ -13,6 +13,7 @@ const API = {
     // If backend is configured, make real requests
     if (this.BASE_URL) {
       try {
+        const CACHE_NAME = 'ona-tili-v11';
         const token = Utils.storage.get('token');
         const headers = {
           'Content-Type': 'application/json',
@@ -74,6 +75,30 @@ const API = {
       };
     }
 
-    return { success: true };
+    if (endpoint === '/auth/verify-admin-code') {
+      const body = options.body ? JSON.parse(options.body) : {};
+      return { is_admin: body.code === 'ADMIN2026' };
+    }
+
+    if (endpoint === '/courses' || endpoint === '/admin/courses') {
+      return [
+        { id: 1, title: "Grammatika", category: "grammar", emoji: "📖", is_premium: false, description: "O'zbek tili grammatikasi" },
+        { id: 2, title: "Adabiyot", category: "literature", emoji: "📕", is_premium: false, description: "O'zbek adabiyoti" }
+      ];
+    }
+
+    if (endpoint === '/resources' || endpoint === '/admin/resources') {
+      return [
+        { id: 1, title: "Grammatika qo'llanma", size: "2.4 MB", emoji: "📕", url: "#", type: "PDF" }
+      ];
+    }
+
+    if (endpoint === '/admin/users') {
+      return [
+        { id: 1, name: "Demo O'quvchi", phone: "+998901234567", is_premium: false, is_admin: false }
+      ];
+    }
+
+    return [];
   }
 };

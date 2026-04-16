@@ -14,6 +14,7 @@ const App = {
   quiz: Quiz,
   profile: Profile,
   premium: Premium,
+  admin: Admin,
 
   // Initialize App
   async init() {
@@ -22,11 +23,20 @@ const App = {
     // Register service worker
     this.registerSW();
 
+    // Safety net: force hide splash after 3 seconds even if there are errors
+    setTimeout(() => {
+      const splash = document.getElementById('splash-screen');
+      if (splash) {
+        splash.classList.add('hide');
+        setTimeout(() => splash.remove(), 500);
+      }
+    }, 3000);
+
     try {
       // Check if user is logged in
       const isLoggedIn = Auth.init();
 
-      // Show splash screen for 1.8 seconds
+      // Show splash screen for 1.8 seconds (visual only)
       await new Promise(resolve => setTimeout(resolve, 1800));
 
       // Hide splash screen
@@ -126,11 +136,17 @@ const App = {
   onPageEnter(page) {
     switch(page) {
       case 'home':
-        Courses.renderPopularCourses();
+        Courses.renderFeaturedResources();
         Profile.updateDisplay();
         break;
       case 'courses':
         Courses.renderCoursesGrid();
+        break;
+      case 'resources':
+        Courses.renderResourcesGrid();
+        break;
+      case 'admin':
+        Admin.loadTabData();
         break;
       case 'quiz':
         Quiz.init();
@@ -165,19 +181,73 @@ const App = {
     Quiz.init();
     Profile.init();
     Premium.init();
+    Admin.init();
+  },
+
+  // Home page logic
+  home: {
+    selectedCategory: null,
+    
+    selectCategory(type) {
+      this.selectedCategory = type;
+      
+      const mainView = document.getElementById('cat-main-view');
+      const subView = document.getElementById('cat-sub-view');
+      const subTitle = document.getElementById('sub-view-title');
+      
+      // Set title
+      subTitle.textContent = type === 'free' ? 'BEPUL DARSLAR' : 'PREMIUM DARSLAR';
+      subTitle.className = `sub-view-title ${type === 'premium' ? 'text-premium' : ''}`;
+      
+      // Switch views with animation
+      mainView.style.display = 'none';
+      subView.style.display = 'block';
+      subView.style.animation = 'slideInRight 0.4s ease both';
+      
+      Utils.haptic();
+      console.log(`📂 Tur tanlandi: ${type}`);
+    },
+
+    closeSubView() {
+      const mainView = document.getElementById('cat-main-view');
+      const subView = document.getElementById('cat-sub-view');
+      
+      subView.style.display = 'none';
+      mainView.style.display = 'block';
+      mainView.style.animation = 'slideInLeft 0.4s ease both';
+      
+      this.selectedCategory = null;
+      Utils.haptic([5]);
+    },
+
+    selectSubject(subject) {
+      if (!this.selectedCategory) {
+        Utils.toast('Avval bo\'limni tanlang', 'warning');
+        return;
+      }
+
+      console.log(`🎯 Mavzu tanlandi: ${subject} (${this.selectedCategory})`);
+      Utils.haptic();
+
+      switch(subject) {
+        case 'grammar':
+          App.navigate('courses');
+          Courses.filter('grammar', document.querySelector('[data-filter="grammar"]'));
+          break;
+        case 'mock':
+          App.navigate('quiz');
+          break;
+        case 'essay':
+          App.navigate('courses');
+          Courses.filter('essay', document.querySelector('[data-filter="essay"]'));
+          break;
+      }
+    }
   },
 
   // Open a course detail
   openCourse(courseId) {
     Lesson.openCourse(courseId);
-  },
-
-  // Navigate to a lesson
-  navigateToLesson(type) {
-    if (type === 'current') {
-      // Continue last lesson — for now, go to first course
-      Lesson.openCourse(1);
-    }
   },
 
   // Track daily streak

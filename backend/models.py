@@ -1,6 +1,6 @@
 from sqlalchemy import Column, Integer, String, Boolean, ForeignKey, Text, Float
 from sqlalchemy.orm import relationship
-from .database import Base
+from database import Base
 
 class User(Base):
     __tablename__ = "users"
@@ -8,8 +8,10 @@ class User(Base):
     id = Column(Integer, primary_key=True, index=True)
     name = Column(String)
     phone = Column(String, unique=True, index=True)
+    email = Column(String, unique=True, index=True, nullable=True)
     hashed_password = Column(String)
     is_premium = Column(Boolean, default=False)
+    is_admin = Column(Boolean, default=False)
     streak = Column(Integer, default=0)
     last_visit = Column(String, nullable=True)
 
@@ -23,7 +25,7 @@ class Course(Base):
     emoji = Column(String)
     is_premium = Column(Boolean, default=False)
     
-    lessons = relationship("Lesson", back_populates="course")
+    lessons = relationship("Lesson", back_populates="course", cascade="all, delete-orphan")
 
 class Lesson(Base):
     __tablename__ = "lessons"
@@ -37,6 +39,16 @@ class Lesson(Base):
     order = Column(Integer)
 
     course = relationship("Course", back_populates="lessons")
+
+class Resource(Base):
+    __tablename__ = "resources"
+
+    id = Column(Integer, primary_key=True, index=True)
+    title = Column(String)
+    type = Column(String, default="PDF")
+    size = Column(String)
+    emoji = Column(String)
+    url = Column(String)
 
 class Quiz(Base):
     __tablename__ = "quizzes"

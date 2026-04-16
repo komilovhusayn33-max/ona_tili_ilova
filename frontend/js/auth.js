@@ -7,7 +7,66 @@ const Auth = {
 
   init() {
     this.currentUser = Utils.storage.get('user');
+    this.initGoogleAuth();
     return !!this.currentUser;
+  },
+
+  // Initialize Google Identity Services
+  initGoogleAuth() {
+    if (typeof google === 'undefined') {
+      setTimeout(() => this.initGoogleAuth(), 500);
+      return;
+    }
+
+    try {
+      const CLIENT_ID = CONFIG.GOOGLE_CLIENT_ID;
+      
+      google.accounts.id.initialize({
+        client_id: CLIENT_ID,
+        callback: (response) => this.handleGoogleResponse(response)
+      });
+    } catch (e) {
+      console.error("Google Auth init error", e);
+    }
+  },
+
+  handleGoogleClick() {
+    if (typeof google !== 'undefined') {
+      if (!CONFIG.GOOGLE_CLIENT_ID || CONFIG.GOOGLE_CLIENT_ID.includes('YOUR_GOOGLE')) {
+         Utils.toast('Taqdimot rejimi ishga tushirildi... ✨', 'info');
+         // Bypass real Google UI and go straight to backend verification with a mock token
+         this.handleGoogleResponse({ credential: "PRESENTATION_TOKEN" });
+         return;
+      }
+      Utils.toast('Google orqali kirish oynasi ochilmoqda... 🌐', 'info');
+      google.accounts.id.prompt();
+    } else {
+      Utils.toast('Google xizmati yuklanmoqda, iltimos kuting...', 'info');
+    }
+  },
+
+  async handleGoogleResponse(googleResp) {
+    try {
+      Utils.toast('Google orqali kirilmoqda...', 'info');
+      
+      const result = await API.request('/auth/google', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token: googleResp.credential })
+      });
+
+      if (result.access_token) {
+        Utils.storage.set('token', result.access_token);
+        this.currentUser = result.user;
+        Utils.storage.set('user', result.user);
+        
+        Utils.toast('Xush kelibsiz! 🎉', 'success');
+        App.onAuthSuccess();
+      }
+    } catch (error) {
+      console.error("Google Login Error", error);
+      Utils.toast('Google orqali kirishda xatolik', 'error');
+    }
   },
 
   async login() {

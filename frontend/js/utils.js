@@ -59,10 +59,10 @@ const Utils = {
   // Get greeting based on time
   getGreeting() {
     const hour = new Date().getHours();
-    if (hour < 6) return 'Tun yaxshi 🌙';
-    if (hour < 12) return 'Xayrli tong ☀️';
-    if (hour < 18) return 'Xayrli kun 🌤️';
-    return 'Xayrli kech 🌅';
+    if (hour < 6) return 'Tun yaxshi';
+    if (hour < 12) return 'Xayrli tong';
+    if (hour < 18) return 'Xayrli kun';
+    return 'Xayrli kech';
   },
 
   // Local storage helpers

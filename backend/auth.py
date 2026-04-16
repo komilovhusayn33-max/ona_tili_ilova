@@ -5,11 +5,12 @@ from jose import JWTError, jwt
 from fastapi import Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer
 from sqlalchemy.orm import Session
-from . import models, schemas, database
+import models, schemas, database
 
 # Open secret key for demo
 SECRET_KEY = "ona_tili_academy_secret_key_123"
 ALGORITHM = "HS256"
+ADMIN_SECRET_CODE = "ADMIN2026"
 ACCESS_TOKEN_EXPIRE_MINUTES = 43200 # 30 days
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="auth/login")

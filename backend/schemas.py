@@ -8,9 +8,14 @@ class UserBase(BaseModel):
 class UserCreate(UserBase):
     password: str
 
+class UserLogin(BaseModel):
+    phone: str
+    password: str
+
 class User(UserBase):
     id: int
     is_premium: bool
+    is_admin: bool
     streak: int
     
     class Config:
@@ -27,12 +32,15 @@ class LessonBase(BaseModel):
     title: str
     duration: str
     order: int
+    content_text: Optional[str] = None
+    video_url: Optional[str] = None
+
+class LessonCreate(LessonBase):
+    course_id: int
 
 class Lesson(LessonBase):
     id: int
     course_id: int
-    content_text: Optional[str] = None
-    video_url: Optional[str] = None
     
     class Config:
         from_attributes = True
@@ -44,9 +52,28 @@ class CourseBase(BaseModel):
     emoji: str
     is_premium: bool
 
+class CourseCreate(CourseBase):
+    pass
+
 class Course(CourseBase):
     id: int
     lessons: List[Lesson] = []
+    
+    class Config:
+        from_attributes = True
+
+class ResourceBase(BaseModel):
+    title: str
+    type: str = "PDF"
+    size: str
+    emoji: str
+    url: str
+
+class ResourceCreate(ResourceBase):
+    pass
+
+class Resource(ResourceBase):
+    id: int
     
     class Config:
         from_attributes = True
@@ -61,8 +88,14 @@ class QuizBase(BaseModel):
     correct_option: int
     explanation: Optional[str] = None
 
+class QuizCreate(QuizBase):
+    pass
+
 class Quiz(QuizBase):
     id: int
     
     class Config:
-        orm_mode = True
+        from_attributes = True
+
+class AdminVerify(BaseModel):
+    code: str

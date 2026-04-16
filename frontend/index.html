@@ -8,15 +8,17 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="description" content="Ona tili sertifikat imtihoniga tayyorgarlik — Jaloliddin Baxtiyarovich bilan o'rganing">
   
+
   <title>Ona Tili Academy — Sertifikatga Tayyor Bo'ling</title>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
   
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
   <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
   
-  <link rel="stylesheet" href="css/app.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/app.css?v=999">
+  <link rel="stylesheet" href="css/components.css?v=999">
+  <link rel="stylesheet" href="css/animations.css?v=999">
 </head>
 <body>
   
@@ -38,9 +40,11 @@
     <!-- ═══════════════════════════════════════ -->
     <div id="page-login" class="auth-page" style="display:none;">
       <div class="auth-logo">
-        <div class="logo-icon">📚</div>
+        <div class="logo-icon">
+          <img src="assets/icons/app_logo.png" alt="Logo" class="logo-img">
+        </div>
         <h1>Ona Tili <span class="text-gradient">Academy</span></h1>
-        <p>Bilim — kelajak kaliti</p>
+        <p>Ona tili sertifikat imtihoniga tayyorgarlik</p>
       </div>
       
       <form class="auth-form" id="login-form" onsubmit="return false;">
@@ -55,10 +59,16 @@
         <button type="submit" class="btn btn-primary btn-full btn-lg" id="login-btn" onclick="App.auth.login()">
           Kirish
         </button>
+        
+        <div class="divider"><span>yoki</span></div>
+        <button class="btn-google" onclick="Auth.handleGoogleClick()">
+          <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
+          Google orqali kirish
+        </button>
       </form>
       
       <div class="auth-footer">
-        Akkauntingiz yo'qmi? <a href="#" onclick="App.navigate('register')">Ro'yxatdan o'tish</a>
+        Akkauntingiz yo'qmi? <a href="#" onclick="event.preventDefault(); App.navigate('register')">Ro'yxatdan o'tish</a>
       </div>
     </div>
 
@@ -67,9 +77,11 @@
     <!-- ═══════════════════════════════════════ -->
     <div id="page-register" class="auth-page" style="display:none;">
       <div class="auth-logo">
-        <div class="logo-icon">📚</div>
+        <div class="logo-icon">
+          <img src="assets/icons/app_logo.png" alt="Logo" class="logo-img">
+        </div>
         <h1>Ro'yxatdan <span class="text-gradient">o'tish</span></h1>
-        <p>Bepul akkaunt yarating</p>
+        <p>Ona tili sertifikat imtihoniga tayyorgarlik</p>
       </div>
       
       <form class="auth-form" id="register-form" onsubmit="return false;">
@@ -88,10 +100,16 @@
         <button type="submit" class="btn btn-primary btn-full btn-lg" id="register-btn" onclick="App.auth.register()">
           Ro'yxatdan o'tish
         </button>
+        
+        <div class="divider"><span>yoki</span></div>
+        <button class="btn-google" onclick="Auth.handleGoogleClick()">
+          <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
+          Google orqali ro'yxatdan o'tish
+        </button>
       </form>
       
       <div class="auth-footer">
-        Akkauntingiz bormi? <a href="#" onclick="App.navigate('login')">Kirish</a>
+        Akkauntingiz bormi? <a href="#" onclick="event.preventDefault(); App.navigate('login')">Kirish</a>
       </div>
     </div>
 
@@ -106,60 +124,103 @@
         <div class="hero-content">
           <div class="flex items-center justify-between" style="margin-bottom: 16px;">
             <div>
-              <p class="hero-greeting" id="greeting-text">Assalomu alaykum 👋</p>
+              <p class="hero-greeting" id="greeting-text">Assalomu alaykum</p>
               <h1 class="hero-title">Ona Tili<br><span class="text-gradient">Academy</span></h1>
             </div>
-            <div class="hero-avatar" id="user-avatar">👤</div>
+            <div class="hero-avatar" id="user-avatar">
+              <img src="assets/icons/user_placeholder.png" alt="Avatar" id="avatar-img">
+            </div>
           </div>
           <p class="hero-subtitle">Jaloliddin Baxtiyarovich bilan sertifikat imtihoniga tayyorlaning</p>
           <div class="streak-badge fire-glow" id="streak-display">
-            🔥 <span id="streak-count">7</span> kunlik streak
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="vertical-align: middle; margin-right: 4px;"><path d="M12 2l3 7h7l-5 4 2 7-6-4-6 4 2-7-5-4h7z"/></svg>
+            <span id="streak-count">7</span> kunlik streak
           </div>
         </div>
       </div>
 
-      <!-- Continue Learning -->
-      <div class="section-header">
-        <h2>📌 Davom ettirish</h2>
-      </div>
-      <div class="continue-card" id="continue-card" onclick="App.navigateToLesson('current')">
-        <div class="continue-thumb">📝</div>
-        <div class="continue-info">
-          <div class="continue-label">Davom ettirish</div>
-          <div class="continue-title" id="continue-title">Sifatdosh haqida to'liq ma'lumot</div>
-          <div class="progress-bar" style="margin-top: 8px;">
-            <div class="progress-fill" id="continue-progress" style="width: 65%;"></div>
+      <!-- Category Selection Area -->
+      <div class="category-selector" id="category-selector">
+        
+        <!-- Scene 1: Main Categories -->
+        <div id="cat-main-view" class="cat-view active">
+          <div class="cat-main-btns">
+            <button class="cat-btn cat-free" style="background: rgba(34, 211, 238, 0.05); border: 1px solid rgba(34, 211, 238, 0.1);" onclick="App.home.selectCategory('free')">
+              <span class="cat-icon" style="color: var(--color-secondary); margin-bottom: 8px;">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </span>
+              <span class="cat-label">BEPUL</span>
+            </button>
+            <button class="cat-btn cat-premium" style="background: rgba(245, 158, 11, 0.05); border: 1px solid rgba(245, 158, 11, 0.1);" onclick="App.home.selectCategory('premium')">
+              <span class="cat-icon" style="color: var(--color-warning); margin-bottom: 8px;">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M11 3L8 9l4 12 4-12-3-6"/><path d="M2 9h20"/></svg>
+              </span>
+              <span class="cat-label" style="color: var(--color-warning);">PREMIUM</span>
+            </button>
           </div>
         </div>
-        <div class="continue-play">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="white">
-            <polygon points="5,3 19,12 5,21"></polygon>
-          </svg>
+        
+        <!-- Scene 2: Sub Subjects (Grammatika, Mock, Esse) -->
+        <div id="cat-sub-view" class="cat-view" style="display: none;">
+          <div class="sub-view-header">
+            <button class="back-link" onclick="App.home.closeSubView()">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="15,18 9,12 15,6"></polyline>
+              </svg>
+              Orqaga
+            </button>
+            <h3 id="sub-view-title" class="sub-view-title">BEPUL DARSLAR</h3>
+          </div>
+
+          <div class="sub-menu-grid-large">
+            <button class="sub-btn-large" onclick="App.home.selectSubject('grammar')">
+              <div class="sub-btn-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              </div>
+              <div class="sub-btn-label">GRAMMATIKA</div>
+            </button>
+            <button class="sub-btn-large" onclick="App.home.selectSubject('mock')">
+              <div class="sub-btn-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+              </div>
+              <div class="sub-btn-label">MOCK</div>
+            </button>
+            <button class="sub-btn-large" onclick="App.home.selectSubject('essay')">
+              <div class="sub-btn-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+              </div>
+              <div class="sub-btn-label">ESSE</div>
+            </button>
+          </div>
         </div>
+
       </div>
 
       <!-- Daily Challenge -->
       <div class="section-header">
-        <h2>⚡ Kundalik mashq</h2>
+        <h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color: var(--color-warning); vertical-align: sub; margin-right: 8px;"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg> Kundalik mashq</h2>
       </div>
-      <div class="daily-challenge" onclick="App.navigate('quiz')" style="margin-bottom: 24px;">
-        <div class="daily-icon">🧠</div>
-        <div class="daily-info">
-          <h3>Bugungi test</h3>
-          <p>10 ta savol · Fe'l va sifatdosh mavzusida</p>
-        </div>
+        <div class="daily-challenge" onclick="App.navigate('quiz')" style="margin-bottom: 24px;">
+          <div class="daily-icon" style="background: rgba(16, 185, 129, 0.1); color: #10b981; border-radius: 10px;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-5 0v-15A2.5 2.5 0 0 1 9.5 2z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 5 0v-15A2.5 2.5 0 0 0 14.5 2z"/><path d="M12 2v20"/></svg>
+          </div>
+          <div class="daily-info">
+            <h3 style="font-size: 16px;">Bugungi test</h3>
+            <p>10 ta savol · Fe'l va sifatdosh mavzusida</p>
+          </div>
+          <div class="profile-menu-arrow" style="font-size: 20px; color: var(--color-secondary);">›</div>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--color-secondary);">
           <polyline points="9,18 15,12 9,6"></polyline>
         </svg>
       </div>
 
-      <!-- Popular Courses -->
+      <!-- Useful Resources -->
       <div class="section-header">
-        <h2>🔥 Mashhur kurslar</h2>
-        <span class="see-all" onclick="App.navigate('courses')">Hammasi →</span>
+        <h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color: var(--color-secondary); vertical-align: sub; margin-right: 8px;"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Foydali manbalar</h2>
+        <span class="see-all" onclick="App.navigate('resources')">Hammasi →</span>
       </div>
-      <div class="scroll-horizontal" id="popular-courses">
-        <!-- Dynamically populated -->
+      <div class="scroll-horizontal" id="featured-resources">
+        <!-- Dynamically populated from Courses.resources -->
       </div>
     </div>
 
@@ -170,7 +231,7 @@
       <div class="status-bar-spacer"></div>
       
       <div class="app-header">
-        <h1>📚 Kurslar</h1>
+        <h1><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="vertical-align: sub; margin-right: 12px; color: var(--color-primary);"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Kurslar</h1>
       </div>
 
       <!-- Search -->
@@ -184,18 +245,61 @@
 
       <!-- Filter Chips -->
       <div class="filter-chips" style="margin-bottom: 20px;">
-        <div class="chip active" data-filter="all" onclick="App.courses.filter('all', this)">📋 Hammasi</div>
-        <div class="chip" data-filter="free" onclick="App.courses.filter('free', this)">🆓 Bepul</div>
-        <div class="chip" data-filter="premium" onclick="App.courses.filter('premium', this)">💎 Premium</div>
-        <div class="chip" data-filter="grammar" onclick="App.courses.filter('grammar', this)">📖 Grammatika</div>
-        <div class="chip" data-filter="literature" onclick="App.courses.filter('literature', this)">📕 Adabiyot</div>
-        <div class="chip" data-filter="essay" onclick="App.courses.filter('essay', this)">✍️ Ese</div>
-        <div class="chip" data-filter="test" onclick="App.courses.filter('test', this)">📝 Test mashq</div>
+        <div class="chip active" data-filter="all" onclick="App.courses.filter('all', this)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg> Hammasi
+        </div>
+        <div class="chip" data-filter="free" onclick="App.courses.filter('free', this)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v12M6 12h12"/></svg> Bepul
+        </div>
+        <div class="chip" data-filter="premium" onclick="App.courses.filter('premium', this)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 3h12l4 6-10 12L2 9z"/></svg> Premium
+        </div>
+        <div class="chip" data-filter="grammar" onclick="App.courses.filter('grammar', this)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Grammatika
+        </div>
+        <div class="chip" data-filter="literature" onclick="App.courses.filter('literature', this)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 21l-8-4.5v-9L12 3l8 4.5v9z"/><polyline points="12 21 12 12 20 7.5"/><polyline points="4 7.5 12 12"/></svg> Adabiyot
+        </div>
+        <div class="chip" data-filter="essay" onclick="App.courses.filter('essay', this)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg> Esse
+        </div>
+        <div class="chip" data-filter="test" onclick="App.courses.filter('test', this)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg> Test mashq
+        </div>
       </div>
 
       <!-- Courses Grid -->
       <div class="courses-grid stagger-children" id="courses-grid">
         <!-- Dynamically populated -->
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- RESOURCES (PDF LIBRARY) PAGE -->
+    <!-- ═══════════════════════════════════════ -->
+    <div id="page-resources" class="page" style="display:none;">
+      <div class="status-bar-spacer"></div>
+      
+      <div class="app-header">
+        <button class="header-back" onclick="App.goBack()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15,18 9,12 15,6"></polyline>
+          </svg>
+        </button>
+        <h1>📘 Manbalar</h1>
+        <div style="width:40px;"></div>
+      </div>
+
+      <div class="search-bar">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" placeholder="PDF manbalarni qidiring..." oninput="App.courses.searchResources(this.value)">
+      </div>
+
+      <div class="pdf-list" id="resources-grid">
+        <!-- Dynamically populated with PDF items -->
       </div>
     </div>
 
@@ -313,7 +417,7 @@
       <!-- Quiz List (before starting) -->
       <div id="quiz-list-view">
         <div class="app-header">
-          <h1>📝 Testlar</h1>
+          <h1><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color: var(--color-primary); vertical-align: middle; margin-right: 8px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg> Testlar</h1>
         </div>
 
         <div class="daily-challenge" onclick="App.quiz.startDaily()" style="margin-bottom: 24px;">
@@ -407,7 +511,7 @@
       <div class="status-bar-spacer"></div>
       
       <div class="app-header">
-        <h1>💎 Premium</h1>
+        <h1><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color: var(--color-premium); vertical-align: middle; margin-right: 8px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Premium</h1>
       </div>
 
       <!-- Premium Hero -->
@@ -514,87 +618,134 @@
 
       <!-- Profile Header -->
       <div class="profile-header">
-        <div class="profile-avatar" id="profile-avatar-display">👤</div>
+        <div class="profile-avatar-container">
+          <div class="profile-avatar" id="profile-avatar-display">
+            <img src="assets/icons/user_placeholder.png" alt="Avatar" id="profile-avatar-img">
+          </div>
+        </div>
         <h2 class="profile-name" id="profile-name">O'quvchi</h2>
         <p class="profile-role" id="profile-role">Bepul obuna</p>
         <div class="streak-badge" style="margin-top: 12px;">
-          🔥 <span id="profile-streak">7</span> kunlik streak
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="color: var(--color-warning); vertical-align: middle; margin-right: 4px;"><path d="M12 2l3 7h7l-5 4 2 7-6-4-6 4 2-7-5-4h7z"/></svg>
+          <span id="profile-streak" class="font-bold">7</span> kunlik streak
         </div>
       </div>
 
       <!-- Profile Stats -->
-      <div class="stats-grid" style="margin-bottom: 24px;">
-        <div class="stat-card purple">
-          <div class="stat-icon">📖</div>
-          <div class="stat-value" id="profile-stat-lessons">12</div>
-          <div class="stat-label">Darslar</div>
+      <div class="stats-grid">
+        <div class="stat-card blue">
+          <div class="stat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+          <div class="stat-value" id="profile-stat-lessons">0</div>
+          <div class="stat-label">DARSLAR</div>
         </div>
         <div class="stat-card cyan">
-          <div class="stat-icon">📝</div>
-          <div class="stat-value" id="profile-stat-tests">8</div>
-          <div class="stat-label">Testlar</div>
+          <div class="stat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></div>
+          <div class="stat-value" id="profile-stat-tests">0</div>
+          <div class="stat-label">TESTLAR</div>
         </div>
         <div class="stat-card green">
-          <div class="stat-icon">🎯</div>
-          <div class="stat-value" id="profile-stat-avg">85%</div>
-          <div class="stat-label">O'rtacha ball</div>
+          <div class="stat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+          <div class="stat-value" id="profile-stat-avg">0%</div>
+          <div class="stat-label">O'RTACHA BALL</div>
         </div>
         <div class="stat-card gold">
-          <div class="stat-icon">⏱️</div>
+          <div class="stat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
           <div class="stat-value" id="profile-stat-time">24s</div>
-          <div class="stat-label">Vaqt</div>
+          <div class="stat-label">VAQT</div>
         </div>
       </div>
 
       <!-- Menu -->
       <div class="profile-menu">
-        <div class="profile-menu-item" onclick="App.profile.editProfile()">
-          <div class="profile-menu-icon">✏️</div>
+        <div class="profile-menu-item" onclick="App.profile.openEditModal()">
+          <div class="profile-menu-icon" style="background: rgba(37, 99, 235, 0.1); color: #3b82f6;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></div>
           <div class="profile-menu-text">
             <div class="profile-menu-title">Profilni tahrirlash</div>
             <div class="profile-menu-desc">Ism, rasm, telefon raqam</div>
           </div>
-          <span class="profile-menu-arrow">›</span>
+          <div class="profile-menu-arrow">›</div>
         </div>
 
         <div class="profile-menu-item" onclick="App.navigate('premium')">
-          <div class="profile-menu-icon" style="background: rgba(255,215,0,0.1);">👑</div>
+          <div class="profile-menu-icon" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12l4 6-10 12L2 9z"/></svg></div>
           <div class="profile-menu-text">
             <div class="profile-menu-title">Premium obuna</div>
             <div class="profile-menu-desc">Barcha darslarga kirish</div>
           </div>
-          <span class="profile-menu-arrow">›</span>
+          <div class="profile-menu-arrow">›</div>
         </div>
 
-        <div class="profile-menu-item">
-          <div class="profile-menu-icon" style="background:rgba(0,217,255,0.1);">🏆</div>
+        <div class="profile-menu-item" onclick="App.profile.openAchievements()">
+          <div class="profile-menu-icon" style="background: rgba(249, 115, 22, 0.1); color: #f97316;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg></div>
           <div class="profile-menu-text">
             <div class="profile-menu-title">Yutuqlarim</div>
-            <div class="profile-menu-desc">Sertifikatlar va medal'lar</div>
+            <div class="profile-menu-desc">Sertifikatlar va medallar</div>
           </div>
-          <span class="profile-menu-arrow">›</span>
+          <div class="profile-menu-arrow">›</div>
         </div>
 
-        <div class="profile-menu-item">
-          <div class="profile-menu-icon" style="background:rgba(0,230,118,0.1);">📊</div>
+        <div class="profile-menu-item" onclick="App.profile.openStats()">
+          <div class="profile-menu-icon" style="background: rgba(16, 185, 129, 0.1); color: #10b981;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
           <div class="profile-menu-text">
             <div class="profile-menu-title">Statistika</div>
             <div class="profile-menu-desc">Batafsil o'quv tahlili</div>
           </div>
-          <span class="profile-menu-arrow">›</span>
+          <div class="profile-menu-arrow">›</div>
         </div>
 
-        <div class="profile-menu-item">
-          <div class="profile-menu-icon" style="background:rgba(255,107,157,0.1);">⚙️</div>
+        <div class="profile-menu-item" onclick="App.profile.openSettings()">
+          <div class="profile-menu-icon" style="background: rgba(108, 114, 128, 0.1); color: #9ca3af;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
           <div class="profile-menu-text">
             <div class="profile-menu-title">Sozlamalar</div>
             <div class="profile-menu-desc">Bildirishnomalar, til, mavzu</div>
+          </div>
+          <div class="profile-menu-arrow">›</div>
+        </div>
+
+        <div class="profile-menu-item" onclick="App.admin.openAccessModal()">
+          <div class="profile-menu-icon" style="background: rgba(59, 130, 246, 0.1); color: #3b82f6;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <div class="profile-menu-text">
+            <div class="profile-menu-title">Admin sifatida kirish</div>
+            <div class="profile-menu-desc">Maxsus kod orqali</div>
+          </div>
+          <div class="profile-menu-arrow">›</div>
+        </div>
+
+        <div class="profile-menu-item" onclick="Auth.logout()">
+          <div class="profile-menu-icon" style="background: rgba(239, 68, 68, 0.1); color: #ef4444;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></div>
+          <div class="profile-menu-text">
+            <div class="profile-menu-title" style="color: #ef4444;">Chiqish</div>
+            <div class="profile-menu-desc">Akkauntdan chiqish</div>
+          </div>
+          <div class="profile-menu-arrow">›</div>
+        </div>
+
+        <div class="profile-menu-item" id="admin-panel-item" style="display:none;" onclick="App.navigate('admin')">
+          <div class="profile-menu-icon" style="background: var(--icon-bg-blue); color: var(--icon-color-blue); opacity: 0.8;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+          </div>
+          <div class="profile-menu-text">
+            <div class="profile-menu-title">Admin Panel</div>
+            <div class="profile-menu-desc">Tizimni boshqarish</div>
+          </div>
+          <span class="profile-menu-arrow">›</span>
+        </div>
+
+        <div class="profile-menu-item" id="admin-login-item" onclick="App.admin.requestAccess()">
+          <div class="profile-menu-icon" style="background: var(--icon-bg-gray); color: var(--icon-color-gray);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <div class="profile-menu-text">
+            <div class="profile-menu-title">Admin sifatida kirish</div>
+            <div class="profile-menu-desc">Maxsus kod orqali</div>
           </div>
           <span class="profile-menu-arrow">›</span>
         </div>
 
         <div class="profile-menu-item" onclick="App.auth.logout()">
-          <div class="profile-menu-icon" style="background:rgba(255,82,82,0.1);">🚪</div>
+          <div class="profile-menu-icon" style="background: var(--icon-bg-red); color: var(--icon-color-red);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          </div>
           <div class="profile-menu-text">
             <div class="profile-menu-title" style="color: var(--color-error);">Chiqish</div>
             <div class="profile-menu-desc">Akkauntdan chiqish</div>
@@ -607,6 +758,130 @@
       <div class="text-center" style="margin-top: 32px; padding-bottom: 20px;">
         <p style="font-size: var(--font-xs); color: var(--text-muted);">Ona Tili Academy v1.0</p>
         <p style="font-size: var(--font-xs); color: var(--text-muted);">© 2026 Jaloliddin Baxtiyarovich</p>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- ADMIN PANEL (MOBILE LAYER) -->
+    <!-- ═══════════════════════════════════════ -->
+    <div id="page-admin" class="page admin-layer" style="display:none;">
+      <div class="admin-header-glass">
+        <div class="flex items-center justify-between" style="padding: 16px;">
+          <button class="admin-back-btn" onclick="App.navigate('profile')">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <div class="admin-top-title">Boshqaruv Paneli</div>
+          <div style="width: 40px;"></div>
+        </div>
+        
+        <div class="admin-nav-scroll">
+          <div class="admin-nav-item active" onclick="App.admin.switchTab('dashboard', this)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 6px;"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <span>Dashboard</span>
+          </div>
+          <div class="admin-nav-item" onclick="App.admin.switchTab('courses', this)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 6px;"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span>Kurslar</span>
+          </div>
+          <div class="admin-nav-item" onclick="App.admin.switchTab('lessons', this)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 6px;"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="17" x2="22" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/></svg>
+            <span>Videolar</span>
+          </div>
+          <div class="admin-nav-item" onclick="App.admin.switchTab('resources', this)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 6px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+            <span>Manbalar</span>
+          </div>
+          <div class="admin-nav-item" onclick="App.admin.switchTab('users', this)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 6px;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>O'quvchilar</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-content-area">
+        <!-- Dashboard Tab -->
+        <div id="admin-tab-dashboard" class="admin-tab">
+          <div class="stats-grid">
+            <div class="stat-card blue">
+              <div class="stat-icon">👥</div>
+              <div class="stat-value" id="admin-stat-users">0</div>
+              <div class="stat-label">O'quvchilar</div>
+            </div>
+            <div class="stat-card green">
+              <div class="stat-icon">📚</div>
+              <div class="stat-value" id="admin-stat-courses">0</div>
+              <div class="stat-label">Kurslar</div>
+            </div>
+          </div>
+          
+          <div class="section-header" style="margin-top:24px;">
+            <h2>Tezkor harakatlar</h2>
+          </div>
+          <div class="grid grid-cols-2 gap-md">
+            <button class="action-card" onclick="App.admin.showModal('course')">
+              <div class="action-icon">➕</div>
+              <div>Yangi Kurs</div>
+            </button>
+            <button class="action-card" onclick="App.admin.showModal('lesson')">
+              <div class="action-icon">🎥</div>
+              <div>Yangi Video</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Courses Tab -->
+        <div id="admin-tab-courses" class="admin-tab" style="display:none;">
+          <div class="flex items-center justify-between mb-md">
+            <h2>Kurslar boshqaruvi</h2>
+            <button class="btn btn-sm btn-primary" onclick="App.admin.showModal('course')">+ Qo'shish</button>
+          </div>
+          <div id="admin-course-list" class="flex flex-col gap-sm"></div>
+        </div>
+
+        <!-- Lessons Tab -->
+        <div id="admin-tab-lessons" class="admin-tab" style="display:none;">
+          <div class="flex items-center justify-between mb-md">
+            <h2>Video darslar</h2>
+            <button class="btn btn-sm btn-primary" onclick="App.admin.showModal('lesson')">+ Qo'shish</button>
+          </div>
+          <div id="admin-lesson-list" class="flex flex-col gap-sm"></div>
+        </div>
+
+        <!-- Resources Tab -->
+        <div id="admin-tab-resources" class="admin-tab" style="display:none;">
+          <div class="flex items-center justify-between mb-md">
+            <h2>PDF va Manbalar</h2>
+            <button class="btn btn-sm btn-primary" onclick="App.admin.showModal('resource')">+ Qo'shish</button>
+          </div>
+          <div id="admin-resource-list" class="flex flex-col gap-sm"></div>
+        </div>
+
+        <!-- Users Tab -->
+        <div id="admin-tab-users" class="admin-tab" style="display:none;">
+          <div class="section-header">
+            <h2>O'quvchilar ro'yxati</h2>
+          </div>
+          <div id="admin-user-list-new" class="flex flex-col gap-sm"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin Modal -->
+    <div id="admin-modal" class="modal-overlay">
+      <div class="modal-content">
+        <div class="modal-handle"></div>
+        <h2 id="admin-modal-title" style="margin-bottom: 20px;">Yangi kurs</h2>
+        
+        <form id="admin-form" onsubmit="App.admin.handleFormSubmit(event)">
+          <div id="admin-form-fields" class="flex flex-col gap-md">
+            <!-- Dynamically populated -->
+          </div>
+          
+          <div class="flex gap-md" style="margin-top: 24px;">
+            <button class="btn btn-secondary" type="button" style="flex:1;" onclick="App.admin.closeModal()">Bekor qilish</button>
+            <button class="btn btn-primary" style="flex:1;" type="submit">Saqlash</button>
+          </div>
+        </form>
       </div>
     </div>
 
@@ -695,7 +970,235 @@
     }
   </style>
 
-  <!-- Scripts -->
+    <!-- ═══════════════════════════════════════ -->
+    <!-- MODAL: ADMIN ACCESS -->
+    <!-- ═══════════════════════════════════════ -->
+    <div id="modal-admin-access" class="modal-overlay centered">
+      <div class="modal-content">
+        <div class="admin-header">
+           <h2>Admin Access</h2>
+           <p>Tizimni boshqarish uchun maxsus kodni kiriting</p>
+        </div>
+        <div class="modal-body" style="padding-top: 0;">
+          <div class="input-group" style="margin-top: var(--space-md);">
+            <input type="password" id="admin-access-code" class="input-field" placeholder="Kodni kiriting..." style="text-align: center; font-size: 20px; letter-spacing: 6px; height: 56px;">
+          </div>
+          <button class="btn btn-primary btn-full btn-lg" style="margin-top: 24px; height: 56px; font-size: 16px; font-weight: 700;" onclick="App.admin.submitAccessCode()">
+            ADMIN SIFATIDA KIRISH
+          </button>
+          <button class="btn btn-secondary btn-full" style="margin-top: 12px; border: none; color: var(--text-muted);" onclick="App.admin.closeAccessModal()">
+            Bekor qilish
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- MODAL: EDIT PROFILE -->
+    <!-- ═══════════════════════════════════════ -->
+    <div id="modal-edit-profile" class="modal-overlay" style="display:none; padding: 0;">
+      <!-- Modal Header -->
+      <div class="modal-nav-header" style="display: flex; align-items: center; padding: 20px; border-bottom: 1px solid var(--border-light);">
+        <button class="back-circle" onclick="App.profile.closeModals()" style="width: 40px; height: 40px; border-radius: 50%; border: none; background: #1e293b; color: white; display: flex; align-items: center; justify-content: center; margin-right: 16px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        </button>
+        <h2 style="font-size: 18px; font-weight: 800; letter-spacing: 0.5px; margin: 0; text-transform: uppercase;">Profilni tahrirlash</h2>
+      </div>
+
+      <div class="modal-body" style="padding: 24px;">
+        <div class="flex flex-col items-center mb-xl" style="margin-bottom: 40px; text-align: center;">
+          <div class="profile-avatar-wrapper" style="position: relative; display: inline-block;">
+            <div class="profile-avatar" id="edit-avatar-preview" style="width: 120px; height: 120px; border-radius: 50%; overflow: hidden; background: var(--bg-card); display: flex; align-items: center; justify-content: center; border: 4px solid #141b2d; box-shadow: 0 0 20px rgba(0,0,0,0.3);">
+              <img src="assets/ui/default_avatar.png" id="modal-avatar-img" style="width: 100%; height: 100%; object-fit: cover;">
+              <div class="camera-overlay" onclick="document.getElementById('edit-avatar-input').click()" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.4); display: flex; align-items: center; justify-content: center; opacity: 1; transition: opacity 0.3s; cursor: pointer;">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              </div>
+            </div>
+          </div>
+          <input type="file" id="edit-avatar-input" accept="image/*" hidden onchange="App.profile.handleAvatarChange(event)">
+          <p onclick="document.getElementById('edit-avatar-input').click()" style="color: var(--color-primary); font-size: 14px; font-weight: 600; margin-top: 12px; cursor: pointer;">Rasmni o'zgartirish</p>
+        </div>
+
+        <div class="input-group" style="margin-bottom: 24px;">
+          <label style="display: block; font-size: 12px; font-weight: 800; color: var(--text-muted); margin-bottom: 8px; letter-spacing: 1px;">ISM VA FAMILIYA</label>
+          <input type="text" id="edit-name" class="input-field" placeholder="Ismingizni kiriting" style="background: #141b2d; border: 1.5px solid #1e293b; border-radius: 12px; padding: 16px; color: white; width: 100%; font-size: 15px;">
+        </div>
+        
+        <div class="input-group" style="margin-bottom: 40px;">
+          <label style="display: block; font-size: 12px; font-weight: 800; color: var(--text-muted); margin-bottom: 8px; letter-spacing: 1px;">TELEFON RAQAM</label>
+          <input type="tel" id="edit-phone" class="input-field" placeholder="+998 90 123 45 67" style="background: #141b2d; border: 1.5px solid #1e293b; border-radius: 12px; padding: 16px; color: white; width: 100%; font-size: 15px;">
+        </div>
+
+        <button class="btn btn-primary btn-full" style="background: linear-gradient(135deg, #6366f1, #8b5cf6); border: none; height: 56px; border-radius: 16px; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 10px;" onclick="App.profile.saveChanges()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          Saqlash
+        </button>
+      </div>
+    </div>
+
+    <div id="modal-settings" class="modal-overlay" style="display:none; padding: 0;">
+      <!-- Modal Header -->
+      <div class="modal-nav-header" style="display: flex; align-items: center; padding: 20px; border-bottom: 1px solid var(--border-light);">
+        <button class="back-circle" onclick="App.profile.closeModals()" style="width: 40px; height: 40px; border-radius: 50%; border: none; background: #1e293b; color: white; display: flex; align-items: center; justify-content: center; margin-right: 16px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        </button>
+        <h2 style="font-size: 18px; font-weight: 800; letter-spacing: 0.5px; margin: 0; text-transform: uppercase;">Sozlamalar</h2>
+      </div>
+
+      <div class="modal-body" style="padding: 24px;">
+        <label style="display: block; font-size: 12px; font-weight: 800; color: var(--text-muted); margin-bottom: 16px; letter-spacing: 1px;">ILOVA KO'RINISHI</label>
+        
+        <div class="settings-item" style="background: #141b2d; padding: 16px; border-radius: 16px; display: flex; align-items: center; gap: 16px; margin-bottom: 24px;">
+          <div class="settings-icon" style="width: 40px; height: 40px; border-radius: 12px; background: rgba(107, 114, 128, 0.1); color: #9ca3af; display: flex; align-items: center; justify-content: center;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </div>
+          <div style="flex: 1;">
+            <div style="font-size: 15px; font-weight: 700;">Tungi rejim</div>
+            <div style="font-size: 11px; color: var(--text-muted);">Qorong'u mavzuni yoqish</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="theme-toggle" onchange="App.profile.toggleTheme(this.checked)" checked>
+            <span class="slider round"></span>
+          </label>
+        </div>
+
+        <label style="display: block; font-size: 12px; font-weight: 800; color: var(--text-muted); margin-bottom: 16px; letter-spacing: 1px;">XABARNOMALAR</label>
+        
+        <div class="settings-item" style="background: #141b2d; padding: 16px; border-radius: 16px; display: flex; align-items: center; gap: 16px;">
+          <div class="settings-icon" style="width: 40px; height: 40px; border-radius: 12px; background: rgba(244, 63, 94, 0.1); color: #f43f5e; display: flex; align-items: center; justify-content: center;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          </div>
+          <div style="flex: 1;">
+            <div style="font-size: 15px; font-weight: 700;">Bildirishnomalar</div>
+            <div style="font-size: 11px; color: var(--text-muted);">Yangi darslar va testlar haqida</div>
+          </div>
+          <label class="switch" style="--switch-color: #10b981;">
+            <input type="checkbox" checked>
+            <span class="slider round"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- MODAL: ACHIEVEMENTS -->
+    <!-- ═══════════════════════════════════════ -->
+    <div id="modal-achievements" class="modal-overlay" style="display:none;">
+      <div class="modal-content" style="max-height: 80vh; overflow-y: auto;">
+        <div class="admin-header">
+           <h2>Yutuqlarim</h2>
+           <p>Sizning sertifikatlaringiz va medallaringiz</p>
+        </div>
+        <div class="modal-body" id="achievements-list">
+           <!-- Dynamically populated -->
+        </div>
+        <div style="padding: 16px;">
+          <button class="btn btn-secondary btn-full" onclick="App.profile.closeModals()">Yopish</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- MODAL: STATISTICS -->
+    <!-- ═══════════════════════════════════════ -->
+    <div id="modal-stats" class="modal-overlay" style="display:none;">
+      <div class="modal-content" style="max-height: 80vh; overflow-y: auto;">
+        <div class="admin-header">
+           <h2>Statistika</h2>
+           <p>O'quv jarayoningiz tahlili</p>
+        </div>
+        <div class="modal-body">
+           <div class="card" style="margin-bottom: 16px;">
+              <h4 style="margin-bottom: 12px;">Haftalik faollik</h4>
+              <div style="height: 120px; display: flex; gap: 8px; align-items: flex-end;">
+                 <div style="flex:1; background: var(--color-primary); height: 40%; border-radius: 4px;"></div>
+                 <div style="flex:1; background: var(--color-primary); height: 70%; border-radius: 4px;"></div>
+                 <div style="flex:1; background: var(--color-primary); height: 30%; border-radius: 4px;"></div>
+                 <div style="flex:1; background: var(--color-primary); height: 90%; border-radius: 4px;"></div>
+                 <div style="flex:1; background: var(--color-primary); height: 60%; border-radius: 4px;"></div>
+                 <div style="flex:1; background: var(--color-primary); height: 20%; border-radius: 4px;"></div>
+                 <div style="flex:1; background: var(--color-primary); height: 50%; border-radius: 4px;"></div>
+              </div>
+           </div>
+           
+           <div id="stats-details">
+              <!-- Dynamically populated -->
+           </div>
+        </div>
+        <div style="padding: 16px;">
+          <button class="btn btn-secondary btn-full" onclick="App.profile.closeModals()">Yopish</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- MODAL: SETTINGS -->
+    <!-- ═══════════════════════════════════════ -->
+    <div id="modal-settings" class="modal-overlay centered" style="display:none;">
+      <div class="modal-content">
+        <div class="admin-header">
+           <h2>Sozlamalar</h2>
+           <p>Ilova sozlamalari</p>
+        </div>
+        <div class="modal-body">
+           <div class="profile-menu-item" style="cursor: default; padding: 12px 0;">
+              <div class="profile-menu-icon" style="background: var(--icon-bg-blue); color: var(--icon-color-blue); width: 32px; height: 32px;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              </div>
+              <div class="profile-menu-text">
+                <div class="profile-menu-title" style="font-size: 14px;">Tungi rejim</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="setting-dark-mode" onchange="App.profile.toggleTheme(this.checked)">
+                <span class="slider round"></span>
+              </label>
+           </div>
+           
+           <div class="profile-menu-item" style="cursor: default; padding: 12px 0;">
+              <div class="profile-menu-icon" style="background: var(--icon-bg-orange); color: var(--icon-color-orange); width: 32px; height: 32px;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              </div>
+              <div class="profile-menu-text">
+                <div class="profile-menu-title" style="font-size: 14px;">Bildirishnomalar</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="setting-notifs" checked>
+                <span class="slider round"></span>
+              </label>
+           </div>
+        </div>
+        <div style="padding: 16px;">
+          <button class="btn btn-primary btn-full" onclick="App.profile.closeModals()">SAQLASH</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <div class="nav-item active" onclick="App.navigate('home')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Bosh sahifa</span>
+      </div>
+      <div class="nav-item" onclick="App.navigate('courses')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>Kurslar</span>
+      </div>
+      <div class="nav-item" onclick="App.navigate('quiz')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span>Testlar</span>
+      </div>
+      <div class="nav-item premium-nav" onclick="App.navigate('premium')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 3h12l4 6-10 12L2 9z"/></svg>
+        <span>Premium</span>
+      </div>
+      <div class="nav-item" onclick="App.navigate('profile')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Profil</span>
+      </div>
+    </nav>
+
+    <!-- Scripts -->
+  <script src="js/config.js"></script>
   <script src="js/utils.js"></script>
   <script src="js/api.js"></script>
   <script src="js/auth.js"></script>
@@ -704,6 +1207,7 @@
   <script src="js/quiz.js"></script>
   <script src="js/profile.js"></script>
   <script src="js/premium.js"></script>
+  <script src="js/admin.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

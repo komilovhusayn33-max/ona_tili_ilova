@@ -1,16 +1,7 @@
-const CACHE_NAME = 'ona-tili-v1';
+const CACHE_NAME = 'ona-tili-v12';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
-  '/css/app.css',
-  '/css/components.css',
-  '/css/animations.css',
-  '/js/app.js',
-  '/js/api.js',
-  '/js/auth.js',
-  '/js/courses.js',
-  '/js/lesson.js',
-  '/js/quiz.js',
   '/js/profile.js',
   '/js/premium.js',
   '/js/utils.js',
